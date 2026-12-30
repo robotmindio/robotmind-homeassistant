@@ -5,3 +5,5 @@ CONF_FIBER_URL = "fiber_url"
 CONF_PAIRING_CODE = "pairing_code"
 CONF_CONNECTION_ID = "connection_id"
 CONF_SECRET = "secret"
+DEFAULT_FIBER_URL = "https://api.recuriant.com"
+HOSTNAME_ENTRY_MINOR_VERSION = 2

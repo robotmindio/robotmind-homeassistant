@@ -11,7 +11,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 from aiohttp import WSMsgType
 from homeassistant.components.recorder import history
-from homeassistant.core import Event, HomeAssistant, ServiceCallTarget
+from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.storage import Store
 
@@ -171,10 +171,12 @@ class Bridge:
                 await self.hass.services.async_call(
                     payload["domain"],
                     payload["service"],
-                    payload.get("data", {}),
-                    target=ServiceCallTarget(
-                        entity_id=target.get("entity_id"), device_id=target.get("device_id"), area_id=target.get("area_id")
-                    ),
+                    dict(payload.get("data", {})),
+                    target={
+                        key: value
+                        for key in ("entity_id", "device_id", "area_id")
+                        if (value := target.get(key)) is not None
+                    },
                     blocking=True,
                 )
                 return await self._remember(request_id, {"called": f"{payload['domain']}.{payload['service']}"})
